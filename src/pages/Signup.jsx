@@ -1,11 +1,15 @@
+import { signup } from "../../firebase.config";
+
 export default function Signup() {
   return (
     <div className="flex items-center justify-center h-120">
       <form
-        onSubmit={function (event) {
+        onSubmit={async function (event) {
           event.preventDefault();
           const email = event.target.elements.email.value;
           const password = event.target.elements.password.value;
+          const response = await signup(email, password);
+          console.log(response);
         }}
       >
         <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
