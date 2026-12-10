@@ -14,16 +14,20 @@ const app = initializeApp(firebaseConfig);
 
 const auth = getAuth();
 
-export function signup(email, password) {
-  return createUserWithEmailAndPassword(auth, email, password)
-    .then((userCredential) => {
-      // Signed up
-      const user = userCredential.user;
-      // ...
-    })
-    .catch((error) => {
-      const errorCode = error.code;
-      const errorMessage = error.message;
-      // ..
-    });
+export async function signup(email, password) {
+  try {
+    const response = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password,
+    );
+
+    if (response.user) {
+      return "🎉 Account created successfully!";
+    }
+  } catch (error) {
+    const errorMessage = error.message;
+
+    return `😢 Failed to create account: ${errorMessage}`;
+  }
 }

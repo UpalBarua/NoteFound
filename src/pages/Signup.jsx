@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 import { signup } from "../../firebase.config";
 
 export default function Signup() {
@@ -9,6 +10,7 @@ export default function Signup() {
           const email = event.target.elements.email.value;
           const password = event.target.elements.password.value;
           const response = await signup(email, password);
+          toast.success("Successfully toasted!");
           console.log(response);
         }}
       >
