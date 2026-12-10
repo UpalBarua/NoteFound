@@ -1,5 +1,9 @@
 import { initializeApp } from "firebase/app";
-import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBZAVovzEvouci1BrI1lRoYIGbWcD8j7A0",
@@ -23,11 +27,37 @@ export async function signup(email, password) {
     );
 
     if (response.user) {
-      return "🎉 Account created successfully!";
+      return {
+        success: true,
+        message: "🎉 Account created successfully!",
+      };
     }
   } catch (error) {
     const errorMessage = error.message;
 
-    return `😢 Failed to create account: ${errorMessage}`;
+    return {
+      success: false,
+      message: `😢 Failed to create account: ${errorMessage}`,
+    };
+  }
+}
+
+export async function signin(email, password) {
+  try {
+    const response = await signInWithEmailAndPassword(auth, email, password);
+
+    if (response.user) {
+      return {
+        success: true,
+        message: "🎉 Signed in successfully!",
+      };
+    }
+  } catch (error) {
+    const errorMessage = error.message;
+
+    return {
+      success: false,
+      message: `😢 Failed to sign in: ${errorMessage}`,
+    };
   }
 }

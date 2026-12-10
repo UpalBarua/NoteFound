@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import { BrowserRouter, Routes, Route } from "react-router";
 import Signup from "./pages/Signup.jsx";
 import { Toaster } from "react-hot-toast";
+import Signin from "./pages/Signin.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -12,6 +13,7 @@ createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/sign-up" element={<Signup></Signup>} />
+        <Route path="/sign-in" element={<Signin></Signin>} />
       </Routes>
       <Toaster />
     </BrowserRouter>
