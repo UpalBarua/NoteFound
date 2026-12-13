@@ -1,8 +1,13 @@
 import { CirclePlus } from "lucide-react";
 import { createNewNote } from "../../firebase.config";
+import toast from "react-hot-toast";
+import { useState } from "react";
 
 export function NewNote() {
-  function onSubmit(event) {
+  const [isSaving, setIsSaving] = useState(false);
+
+  async function onSubmit(event) {
+    setIsSaving(true);
     event.preventDefault();
 
     const newNote = {
@@ -11,7 +16,16 @@ export function NewNote() {
       date: new Date(),
     };
 
-    createNewNote(newNote);
+    const response = await createNewNote(newNote);
+
+    if (response.success) {
+      toast.success(response.message);
+    } else {
+      toast.error(response.message);
+    }
+
+    setIsSaving(false);
+    document.getElementById("my_modal_4").close();
   }
 
   return (
@@ -46,7 +60,9 @@ export function NewNote() {
               <button className=" btn btn-outline btn-primary btn-xs">
                 Close
               </button>
-              <button className=" btn btn-primary btn-xs">Save Note</button>
+              <button className=" btn btn-primary btn-xs">
+                {isSaving ? "Saving..." : "Save Note"}
+              </button>
             </div>
           </form>
         </div>

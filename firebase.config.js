@@ -66,6 +66,19 @@ export async function signin(email, password) {
 }
 
 export async function createNewNote(newNote) {
-  const docRef = await addDoc(collection(db, "cities"), newNote);
-  console.log("Document written with ID: ", docRef.id);
+  try {
+    const docRef = await addDoc(collection(db, "notes"), newNote);
+
+    if (docRef) {
+      return {
+        success: true,
+        message: "New Note Created 🎉",
+      };
+    }
+  } catch (error) {
+    return {
+      success: false,
+      message: "Failed to Create New Note 😭",
+    };
+  }
 }
