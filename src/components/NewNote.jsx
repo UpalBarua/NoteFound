@@ -16,6 +16,8 @@ export function NewNote() {
       date: new Date(),
     };
 
+    console.log(newNote);
+
     const response = await createNewNote(newNote);
 
     if (response.success) {

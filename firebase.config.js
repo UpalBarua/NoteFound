@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { collection, addDoc } from "firebase/firestore";
+import { collection, addDoc, getDocs } from "firebase/firestore";
 import { getFirestore } from "firebase/firestore";
 import {
   getAuth,
@@ -81,4 +81,13 @@ export async function createNewNote(newNote) {
       message: "Failed to Create New Note 😭",
     };
   }
+}
+
+export async function getAllNotes() {
+  const querySnapshot = await getDocs(collection(db, "notes"));
+  const notes = [];
+  querySnapshot.forEach((doc) => {
+    notes.push(doc.data());
+  });
+  return notes;
 }
