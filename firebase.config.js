@@ -1,4 +1,6 @@
 import { initializeApp } from "firebase/app";
+import { collection, addDoc } from "firebase/firestore";
+import { getFirestore } from "firebase/firestore";
 import {
   getAuth,
   createUserWithEmailAndPassword,
@@ -17,6 +19,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 
 const auth = getAuth();
+const db = getFirestore(app);
 
 export async function signup(email, password) {
   try {
@@ -60,4 +63,9 @@ export async function signin(email, password) {
       message: `😢 Failed to sign in: ${errorMessage}`,
     };
   }
+}
+
+export async function createNewNote(newNote) {
+  const docRef = await addDoc(collection(db, "cities"), newNote);
+  console.log("Document written with ID: ", docRef.id);
 }
