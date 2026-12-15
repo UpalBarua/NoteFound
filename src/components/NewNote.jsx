@@ -3,8 +3,9 @@ import { createNewNote } from "../../firebase.config";
 import toast from "react-hot-toast";
 import { useState } from "react";
 
-export function NewNote() {
+export function NewNote(props) {
   const [isSaving, setIsSaving] = useState(false);
+  props.setIndex(5);
 
   async function onSubmit(event) {
     setIsSaving(true);
@@ -13,15 +14,14 @@ export function NewNote() {
     const newNote = {
       title: event.target.elements.title.value,
       note: event.target.elements.note.value,
-      date: new Date(),
+      date: new Date().toString(),
     };
-
-    console.log(newNote);
 
     const response = await createNewNote(newNote);
 
     if (response.success) {
       toast.success(response.message);
+      props.setIndex((index) => index + 5);
     } else {
       toast.error(response.message);
     }
